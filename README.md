@@ -4,7 +4,7 @@
 
 A full biostatistics project on 91,713 real ICU stays from 147 hospitals (WiDS Datathon 2020, MIT GOSSIS), plus official Indian demographic data (SRS, Census of India, Technical Group projections). Built for MDS531C Biostatistics, MSc Data Science, CHRIST University. It covers every syllabus unit: descriptive and diagnostic statistics, parametric and non-parametric tests, GLMs and mixed models, epidemiology and demography.
 
-**Interactive dashboard with a mortality risk calculator:** add your shared dashboard link here.
+**Interactive dashboard with a mortality risk calculator:** [open the live app](https://icu-mortality-biostatistics.streamlit.app) (`app.py`, built with Streamlit + Plotly)
 
 ![India demography](results/figures/08_india_demography.png)
 
@@ -32,7 +32,8 @@ icu-mortality-biostatistics/
 ├── results/
 │   ├── figures/                 # all charts exported from the notebooks
 │   └── tables/                  # life tables, projections, ICU demand index, key numbers
-├── dashboard_data/              # files behind the interactive dashboard + the script that makes them
+├── app.py                       # interactive Streamlit dashboard (risk calculator, SMR funnel plot, India charts)
+├── dashboard_data/              # result files the dashboard reads + the script that makes them
 ├── requirements.txt
 └── README.md
 ```
@@ -50,8 +51,11 @@ icu-mortality-biostatistics/
 ## How to run
 
 1. Download `training_v2.csv` from the Kaggle competition **widsdatathon2020** into `data/raw/`.
-2. `pip install -r requirements.txt`
-3. Run `notebooks/01_...` then `notebooks/02_...` (about 1 minute each). In Colab, upload the notebook and `training_v2.csv` (and the `data/india/` files for notebook 02) to the same folder.
+2. `pip install -r requirements.txt jupyter`
+3. Run `notebooks/01_...` then `notebooks/02_...` (a few minutes each).
+4. Dashboard: `streamlit run app.py` (opens in your browser).
+
+In Colab, upload the notebook and `training_v2.csv` (and the `data/india/` files for notebook 02) to the same folder.
 
 ## Limitations
 
